@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utmforge"
+version = "0.1.0"
+description = "UTM link builder and campaign-tagging governance validator for marketing teams — naming conventions, bulk CSV, GA4-safe links, CI exit codes"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sameer Alam" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["utm", "utm-builder", "utm-governance", "campaign-tagging", "ga4", "google-analytics", "naming-convention", "marketing-ops", "performance-marketing", "csv", "linter"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business",
+]
+
+[project.scripts]
+utmforge = "utmforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Crynge/utmforge"
+
+[tool.setuptools.packages.find]
+where = ["src"]

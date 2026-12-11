@@ -1,0 +1,25 @@
+# Synthetic example rules for an invented shoe store.
+[rules]
+lowercase = true
+separator = "-"
+required = ["source", "medium", "campaign"]
+max_value_length = 100
+allowed_source_medium = [
+  "google/cpc",
+  "facebook/paid-social",
+  "instagram/paid-social",
+  "instagram/social",
+  "linkedin/paid-social",
+  "newsletter/email",
+]
+
+[allowed]
+source = ["google", "facebook", "instagram", "linkedin", "newsletter"]
+medium = ["cpc", "paid-social", "social", "email", "referral"]
+
+[aliases.source]
+meta = "facebook"
+
+[patterns]
+# Campaigns start with the year: 2026-spring-sale, 2026-q2-trail-launch
+campaign = "^20[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$"
