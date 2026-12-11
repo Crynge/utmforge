@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (stdlib only — nothing to install)
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Smoke-test the examples and the exit codes
+        run: |
+          PYTHONPATH=src python -m utmforge build "https://example.com/spring" --source FB --medium "Paid Social" --campaign "2026 Spring Sale" --config examples/utmforge.toml
+          PYTHONPATH=src python -m utmforge build --csv examples/campaigns.csv --config examples/utmforge.toml -o /tmp/tagged.csv
+          PYTHONPATH=src python -m utmforge lint --csv /tmp/tagged.csv --url-column tagged_url --config examples/utmforge.toml
+          PYTHONPATH=src python -m utmforge lint --csv examples/messy-links.csv --config examples/utmforge.toml --json --fail-on none > /tmp/lint.json
+          # The messy sheet must FAIL the gate, and a usage error must be 2.
+          ! PYTHONPATH=src python -m utmforge lint --csv examples/messy-links.csv --config examples/utmforge.toml
+          PYTHONPATH=src python -m utmforge lint --csv /does/not/exist.csv || test $? -eq 2
